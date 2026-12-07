@@ -64,7 +64,9 @@
 > Full detail: **[Where this data comes from](https://apievangelist.com/about/where-our-data-comes-from)**
 <!-- API-EVANGELIST-PROVENANCE:END -->
 
-Brown University is a private Ivy League research university in Providence, Rhode Island. Its genuinely institution-operated programmable footprint is narrow, real, and concentrated entirely in the Brown University Library. Three surfaces survive an operator check: the Brown Digital Repository (BDR) REST API, the BDR's IIIF Image and Presentation services, and a Shibboleth SAML 2.0 identity provider. All three sit under brown.edu, and the identity provider resolves into Brown's own ARIN allocation (BROWN-UNIV, 128.148.252.0/24) behind a Brown-procured InCommon OV certificate, so the attribution is settled by address ownership rather than by hostname. The BDR API is the substantive find: a public, keyless, Solr-backed API over 1,147,400 objects, documented by Brown Library staff in the wiki of Brown's own GitHub repository, with 11,622 objects exposing DataCite DOIs on Brown's prefix 10.26300. It is more than most universities in this cohort operate. It is also unversioned, sends no CORS headers, returns nine-byte text/html bodies on failure, silently caps results at 500 rows, and answers malformed queries with HTTP 200 and an empty result set rather than the 400 its own documentation promises. There is no OAI-PMH endpoint on any probed path — an absence worth stating, because reviewers assume an institutional repository has one. Everything else that looks like a Brown API is a vendor platform running under a Brown hostname and is recorded here as a tenant relationship, not as a Brown contract: library discovery is Ex Libris Primo VE (bruknow.library.brown.edu terminates on Ex Libris (USA) Inc address space), the course catalog and bulletin are Leepfrog CourseLeaf (cab.brown.edu and bulletin.brown.edu CNAME to courseleaf.com), and the events calendar is LiveWhale (events.brown.edu CNAMEs to lwcal.com). Two of those tenant platforms expose genuinely useful public JSON — Courses@Brown returns full section, meeting-time and instructor data with no key, and Events@Brown serves a 3MB JSON feed and an iCal feed — but that engineering is the vendor's. No central developer portal, no open data portal, and no institution-operated course or registrar API exist; the one that did, the student-built api.students.brown.edu, has been 404 since before this profile was first written.
+Brown University is a private Ivy League research university in Providence, Rhode Island. Its genuinely institution-operated programmable footprint is narrow, real, and concentrated entirely in the Brown University Library. Three surfaces survive an operator check: the Brown Digital Repository (BDR) REST API, the BDR's IIIF Image and Presentation services, and a Shibboleth SAML 2.0 identity provider. All three sit under brown.edu, and the identity provider resolves into Brown's own ARIN allocation (BROWN-UNIV, 128.148.252.0/24) behind a Brown-procured InCommon OV certificate, so the attribution is settled by address ownership rather than by hostname.
+The BDR API is the substantive find: a public, keyless, Solr-backed API over 1,147,400 objects, documented by Brown Library staff in the wiki of Brown's own GitHub repository, with 11,622 objects exposing DataCite DOIs on Brown's prefix 10.26300. It is more than most universities in this cohort operate. It is also unversioned, sends no CORS headers, returns nine-byte text/html bodies on failure, silently caps results at 500 rows, and answers malformed queries with HTTP 200 and an empty result set rather than the 400 its own documentation promises. There is no OAI-PMH endpoint on any probed path — an absence worth stating, because reviewers assume an institutional repository has one.
+Everything else that looks like a Brown API is a vendor platform running under a Brown hostname and is recorded here as a tenant relationship, not as a Brown contract: library discovery is Ex Libris Primo VE (bruknow.library.brown.edu terminates on Ex Libris (USA) Inc address space), the course catalog and bulletin are Leepfrog CourseLeaf (cab.brown.edu and bulletin.brown.edu CNAME to courseleaf.com), and the events calendar is LiveWhale (events.brown.edu CNAMEs to lwcal.com). Two of those tenant platforms expose genuinely useful public JSON — Courses@Brown returns full section, meeting-time and instructor data with no key, and Events@Brown serves a 3MB JSON feed and an iCal feed — but that engineering is the vendor's. No central developer portal, no open data portal, and no institution-operated course or registrar API exist; the one that did, the student-built api.students.brown.edu, has been 404 since before this profile was first written.
 
 **Areas:** Education · Higher Education · University · United States · Ivy League · Research · Research Repository · Digital Repository · Library · IIIF · Identity Federation · Course Catalog
 
@@ -90,10 +92,17 @@ Everything profiled for Brown University is published on APIs.io rather than in 
 
 Each property below is a page on APIs.io carrying the machine-readable artifact and what it says.
 
-#### JSON Schema (11)
+#### Agentic access (1)
+
+Which operations an agent can call, which act, and which need a human in the loop.
+
+- [Brown University Agentic Access](https://apis.io/agentic-access/brown/brown-agentic-access/)
+
+#### JSON Schema (16)
 
 The data models the API reads and writes.
 
+- [ApiRoot](https://apis.io/schemas/brown/brown-api-root/)
 - [ApiRoot](https://apis.io/schemas/brown/brown-bdr-apiroot/)
 - [Collection](https://apis.io/schemas/brown/brown-bdr-collection/)
 - [CollectionList](https://apis.io/schemas/brown/brown-bdr-collectionlist/)
@@ -105,6 +114,10 @@ The data models the API reads and writes.
 - [Manifest](https://apis.io/schemas/brown/brown-bdr-manifest/)
 - [Relations](https://apis.io/schemas/brown/brown-bdr-relations/)
 - [SearchResponse](https://apis.io/schemas/brown/brown-bdr-searchresponse/)
+- [Collection](https://apis.io/schemas/brown/brown-collection/)
+- [CollectionList](https://apis.io/schemas/brown/brown-collection-list/)
+- [Item](https://apis.io/schemas/brown/brown-item/)
+- [Manifest](https://apis.io/schemas/brown/brown-manifest/)
 
 #### JSON-LD (1)
 
@@ -124,37 +137,38 @@ Example requests and responses.
 - [Bdr Search Filtered](https://apis.io/examples/brown/bdr-search-filtered/)
 - [Bdr Search Malformed Query](https://apis.io/examples/brown/bdr-search-malformed-query/)
 
-#### Governance rules (2)
+#### Governance rules (3)
 
 Spectral rulesets for the provider's contracts.
 
 - [Brown University — bdr lint report rules](https://apis.io/rules/brown/brown-bdr-lint-report/)
 - [Brown University — bdr rules](https://apis.io/rules/brown/brown-bdr-spectral-ruleset/)
+- [Brown University API Rules](https://apis.io/rules/brown/brown-rules/)
 
 #### Security (2)
 
 Authentication, trust centre, and vulnerability disclosure.
 
-- [Brown Authentication](https://apis.io/security/brown/brown-authentication/)
-- [Brown Domain Security](https://apis.io/security/brown/brown-domain-security/)
+- [Brown University Authentication](https://apis.io/security/brown/brown-authentication/)
+- [Brown University Domain Security](https://apis.io/security/brown/brown-domain-security/)
 
 #### Plans and pricing (1)
 
 Published plans, tiers and prices.
 
-- [Brown Plans Pricing](https://apis.io/plans/brown/brown-plans-pricing/)
+- [Brown University Plans Pricing](https://apis.io/plans/brown/brown-plans-pricing/)
 
 #### Rate limits (1)
 
 Published request limits.
 
-- [Brown Rate Limits](https://apis.io/rate-limits/brown/brown-rate-limits/)
+- [Brown University Rate Limits](https://apis.io/rate-limits/brown/brown-rate-limits/)
 
 #### FinOps (1)
 
 What the API costs to run, by operation.
 
-- [Brown Finops](https://apis.io/finops/brown/brown-finops/)
+- [Brown University Finops](https://apis.io/finops/brown/brown-finops/)
 
 ## Where to find this API
 
@@ -165,24 +179,26 @@ Links to the company's own pages. This repository publishes no copy of their spe
 - [API reference](https://repository.library.brown.edu/studio/api-docs/)
 - [Support](https://ithelp.brown.edu/)
 - [Blog](https://www.brown.edu/news)
+- [Trust centre](https://www.brown.edu/news/2020-05-01/trust)
 - [Terms of service](https://policy.brown.edu/policy/acceptable-use-it-resources)
 - [Privacy policy](https://policy.brown.edu/policy/privacy)
 - [GitHub](https://github.com/Brown-University-Library)
+- [Status](https://status.brown.edu/)
 
 ## API Evangelist rating
 
-**Kin Score 30.1** — thin · rubric 0.24.0 · scored 2026-10-17
+**Kin Score 31.8** — thin · rubric 0.30.0 · scored 2026-12-05
 
 | Facet | Score |
 |---|---|
-| Discoverability | 71.4 |
-| Contract quality | 24.9 |
+| Discoverability | 66.1 |
+| Contract quality | 32.2 |
 | Contract governance | 17.4 |
-| Operational transparency | 10.5 |
+| Operational transparency | 11.9 |
 | Developer ergonomics | 35.7 |
-| Access clarity | 26.3 |
+| Access clarity | 31.9 |
 
-**Agent readiness 24.5** — agent-aware
+**Agent readiness 25.7** — agent-aware
 
 | Agent-readiness dimension | Result |
 |---|---|
@@ -205,8 +221,15 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | Protected Resource Metadata | — |
 | Dynamic Client Registration | — |
 | Agentic Commerce | — |
+| Pagination Ratio | na |
+| Operation Distinctiveness | distinct |
+| MCP Tool Quality | na |
+| Onboarding Descriptor | — |
+| Dns Aid Index | na |
+| Markdown Negotiation | na |
+| Unattended Agent Grants | na |
 
-**Regulatory alignment 24.5** — Education & Research
+**Regulatory alignment 18.6** — Education & Research
 
 The rubric is published at [github.com/api-evangelist/kin-score](https://github.com/api-evangelist/kin-score). The per-check breakdown behind these numbers — which checks were earned, partial or missed — along with score history and how this provider compares to its peers, is available at [apis.io/providers/brown/](https://apis.io/providers/brown/).
 
